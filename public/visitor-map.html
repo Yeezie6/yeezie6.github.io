@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://waust.at/m.js https://whos.amung.us/pingjs/; img-src https://widgets.amung.us; style-src 'unsafe-inline' https://cdnjs.cloudflare.com; base-uri 'none'; form-action 'none'">
+  <title>Yiqing Wang · Visitor map</title>
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; }
+    body { display: grid; place-items: center; color: #53575e; background: #f2f4f6; font: 14px/1.5 system-ui, sans-serif; }
+    #status { margin: 0; padding: 1rem; text-align: center; }
+    #map { position: absolute; inset: 0 auto auto 0; width: 600px; height: 300px; transform-origin: top left; }
+    #map > span { position: relative; cursor: pointer; }
+    @media (prefers-reduced-motion: reduce) { #map img { animation: none !important; } }
+  </style>
+</head>
+<body>
+  <p id="status" role="status">Loading visitor locations…</p>
+  <div id="map">
+    <script id="_wauvmap">
+      const canvas = document.getElementById('map');
+      const statusText = document.getElementById('status');
+      function resizeMap() { canvas.style.transform = 'scale(' + innerWidth / 600 + ')'; }
+      resizeMap();
+      addEventListener('resize', resizeMap);
+      const timeout = setTimeout(() => { statusText.textContent = 'The visitor map is currently unavailable.'; }, 12000);
+      canvas.addEventListener('load', (event) => {
+        if (event.target instanceof HTMLImageElement && event.target.src.includes('/mapbacks/')) {
+          clearTimeout(timeout);
+          statusText.hidden = true;
+        }
+      }, true);
+
+      if (location.hostname === 'yeezie6.github.io' && navigator.doNotTrack !== '1' && !navigator.globalPrivacyControl) {
+        window._wau = [['map', 'knl93rd4r9', 'vmap', '600', '300', 'cart', 'target-blue']];
+        window._wau_opt = { target: '_blank' };
+        const widget = document.createElement('script');
+        widget.async = true;
+        widget.src = 'https://waust.at/m.js';
+        document.head.appendChild(widget);
+      }
+    </script>
+  </div>
+</body>
+</html>
